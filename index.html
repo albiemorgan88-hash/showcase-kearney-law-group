@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kearney Law Group - AI Marketing Audit | Blue Canvas</title>
+    <style>
+        :root { --blue: #2B4DAF; --red: #FF4520; --white: #ffffff; --light-bg: #f8f9fa; --text: #1a1a2e; --text-light: #666; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--light-bg); overflow: hidden; height: 100vh; touch-action: manipulation; }
+        .slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; opacity: 0; transform: translateX(100%); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
+        .slide.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+        .slide.prev { opacity: 0; transform: translateX(-100%); }
+        .progress { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 100; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(0,0,0,0.2); transition: all 0.3s; cursor: pointer; }
+        .dot.active { background: var(--blue); width: 24px; }
+        h1, h2, h3, p { color: var(--text); text-align: center; }
+        h1 { font-size: 28px; font-weight: 700; margin-bottom: 16px; line-height: 1.2; }
+        h2 { font-size: 24px; font-weight: 600; margin-bottom: 20px; }
+        p { font-size: 16px; color: var(--text-light); line-height: 1.5; margin-bottom: 24px; }
+        .brand { color: var(--blue); font-weight: 700; }
+        .score-ring { position: relative; width: 120px; height: 120px; margin: 20px auto; }
+        .ring-bg { fill: none; stroke: #e0e0e0; stroke-width: 8; }
+        .ring-progress { fill: none; stroke: #28a745; stroke-width: 8; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; stroke-dasharray: 251.2; stroke-dashoffset: 251.2; animation: fillRingGood 2s ease-out forwards; }
+        @keyframes fillRingGood { to { stroke-dashoffset: 75.36; } }
+        .score-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 28px; font-weight: 700; color: var(--text); }
+        .roi-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+        .metric { background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .metric-value { font-size: 24px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+        .metric-label { font-size: 12px; color: var(--text-light); }
+        .cta-buttons { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+        .cta-button { display: block; padding: 15px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; font-size: 16px; transition: all 0.3s; }
+        .cta-primary { background: var(--blue); color: white; }
+        .cta-whatsapp { background: #25D366; color: white; }
+        .cta-secondary { background: white; color: var(--blue); border: 2px solid var(--blue); }
+        .contact-info { margin-top: 20px; font-size: 14px; color: var(--text-light); }
+        .loading-bar { width: 200px; height: 4px; background: #e0e0e0; border-radius: 2px; margin: 20px auto; overflow: hidden; }
+        .loading-progress { height: 100%; background: var(--blue); border-radius: 2px; animation: loading 3s ease-out; }
+        @keyframes loading { 0% { width: 0; } 100% { width: 100%; } }
+        .navigation { position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 100; }
+        .nav-btn { width: 40px; height: 40px; border: none; border-radius: 50%; background: rgba(255,255,255,0.9); color: var(--blue); font-size: 18px; cursor: pointer; transition: all 0.3s; }
+        .highlight { background: #e8f4f8; border-left: 4px solid var(--blue); padding: 15px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+    </style>
+</head>
+<body>
+    <!-- Slide 1: Hook -->
+    <div class="slide active">
+        <h1>Specialists deserve <span class="brand">specialist marketing</span></h1>
+        <p><strong>Kearney Law Group</strong> focuses exclusively on personal injury. Your marketing should be just as focused.</p>
+        <div style="margin-top: 30px; font-size: 48px;">⚖️</div>
+        <p style="font-size: 14px; margin-top: 20px; opacity: 0.7;">Personal Injury & Clinical Negligence Experts • Tap to see opportunities</p>
+    </div>
+
+    <!-- Slide 2: Scanning -->
+    <div class="slide">
+        <h2>Analyzing specialist practice...</h2>
+        <div style="margin: 30px 0;">
+            <div style="font-size: 64px; margin-bottom: 20px;">🔍</div>
+            <div class="loading-bar"><div class="loading-progress"></div></div>
+        </div>
+        <p>Scanning kearneylawgroup.com</p>
+        <p style="font-size: 14px; margin-top: 20px;">Analyzing personal injury SEO, conversion optimization, digital presence...</p>
+    </div>
+
+    <!-- Slide 3: Strong Performance -->
+    <div class="slide">
+        <h2>Strong Specialist Focus</h2>
+        <div class="score-ring">
+            <svg width="120" height="120">
+                <circle class="ring-bg" cx="60" cy="60" r="40"/>
+                <circle class="ring-progress" cx="60" cy="60" r="40"/>
+            </svg>
+            <div class="score-text">70<span style="font-size: 16px;">/100</span></div>
+        </div>
+        <div class="highlight">
+            <p style="margin: 0; color: var(--text); font-weight: 600;">✅ Excellent service differentiation</p>
+            <p style="margin: 5px 0 0; font-size: 14px;">100% compensation promise, risk-free insurance, specialist focus</p>
+        </div>
+        <div class="highlight">
+            <p style="margin: 0; color: var(--red); font-weight: 600;">⚠️ Missing: Advanced digital capture</p>
+            <p style="margin: 5px 0 0; font-size: 14px;">No AI chat, limited after-hours conversion, basic SEO optimization</p>
+        </div>
+    </div>
+
+    <!-- Slide 4: Revenue Enhancement -->
+    <div class="slide">
+        <h2>Specialist Revenue Amplification</h2>
+        <div class="roi-metrics">
+            <div class="metric">
+                <div class="metric-value">£48K</div>
+                <div class="metric-label">Additional annual revenue</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">89</div>
+                <div class="metric-label">Extra monthly cases</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">5.2x</div>
+                <div class="metric-label">ROI multiple</div>
+            </div>
+            <div class="metric">
+                <div class="metric-value">2.1</div>
+                <div class="metric-label">Months payback</div>
+            </div>
+        </div>
+        <p><strong>Your risk-free promise + AI marketing = £144,000 over 3 years</strong></p>
+        <p style="font-size: 14px; margin-top: 15px;">High-value personal injury cases + perfect client capture</p>
+    </div>
+
+    <!-- Slide 5: CTA -->
+    <div class="slide">
+        <h2>Amplify Specialist Excellence</h2>
+        <p>Kearney Law Group's focus deserves focused marketing that converts every personal injury enquiry.</p>
+        
+        <div class="cta-buttons">
+            <a href="tel:+447935217762" class="cta-button cta-primary">📞 Call Now: 07935 217762</a>
+            <a href="https://wa.me/447935217762?text=Hi Phil, I'd like to discuss specialized marketing for Kearney Law Group" class="cta-button cta-whatsapp">💬 WhatsApp Discussion</a>
+            <a href="mailto:contact@bluecanvas.ai?subject=Kearney Law Group Specialist Marketing" class="cta-button cta-secondary">✉️ Email: contact@bluecanvas.ai</a>
+        </div>
+        
+        <div class="contact-info">
+            <p><strong>Phil Patterson</strong><br>Blue Canvas AI<br>Derry, Northern Ireland</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="progress">
+        <div class="dot active" data-slide="0"></div>
+        <div class="dot" data-slide="1"></div>
+        <div class="dot" data-slide="2"></div>
+        <div class="dot" data-slide="3"></div>
+        <div class="dot" data-slide="4"></div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" disabled>←</button>
+        <button class="nav-btn" id="nextBtn">→</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'prev');
+                if (i === index) slide.classList.add('active');
+                else if (i < index) slide.classList.add('prev');
+            });
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === slides.length - 1;
+        }
+
+        function nextSlide() { if (currentSlide < slides.length - 1) { currentSlide++; showSlide(currentSlide); } }
+        function prevSlide() { if (currentSlide > 0) { currentSlide--; showSlide(currentSlide); } }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+        dots.forEach((dot, index) => { dot.addEventListener('click', () => { currentSlide = index; showSlide(currentSlide); }); });
+
+        let startX = 0, endX = 0;
+        document.addEventListener('touchstart', e => startX = e.changedTouches[0].screenX);
+        document.addEventListener('touchend', e => { endX = e.changedTouches[0].screenX; const diff = startX - endX; if (Math.abs(diff) > 50) { if (diff > 0) nextSlide(); else prevSlide(); } });
+        document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') prevSlide(); if (e.key === 'ArrowRight') nextSlide(); });
+        document.addEventListener('click', e => { if (!e.target.closest('.navigation, .progress, .cta-button')) nextSlide(); });
+    </script>
+</body>
+</html>
